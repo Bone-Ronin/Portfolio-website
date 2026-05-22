@@ -49,8 +49,7 @@ export default function Home() {
                 Things I&apos;ve <em className="gradient-text" style={{ fontStyle: "italic" }}>built</em>.
               </h2>
             </div>
-            <Link href="/projects" style={{ fontSize: 13, color: "var(--ink-mute)", textDecoration: "none" }}
-              onMouseEnter={undefined}>
+            <Link href="/projects" style={{ fontSize: 13, color: "var(--ink-mute)", textDecoration: "none" }}>
               All projects →
             </Link>
           </div>

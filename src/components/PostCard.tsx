@@ -1,3 +1,5 @@
+"use client";
+
 import type { Post } from "@/lib/posts";
 import Link from "next/link";
 
