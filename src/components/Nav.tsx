@@ -1,27 +1,51 @@
+"use client";
+
 import Link from "next/link";
+import { useEffect, useState } from "react";
+
+const links = ["Projects", "Writing", "About"] as const;
 
 export default function Nav() {
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    window.addEventListener("scroll", onScroll);
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    document.addEventListener("keydown", onKey);
+    return () => { window.removeEventListener("scroll", onScroll); document.removeEventListener("keydown", onKey); };
+  }, []);
+
   return (
-    <header className="sticky top-0 z-50 border-b border-gray-100 bg-white/80 backdrop-blur-sm">
-      <nav className="mx-auto flex max-w-3xl items-center justify-between px-4 py-4">
-        <Link
-          href="/"
-          className="font-semibold tracking-tight hover:opacity-70 transition-opacity"
+    <>
+      <header className={`nav-header${scrolled ? " scrolled" : ""}`}>
+        <Link href="/" className="nav-logo">KP</Link>
+
+        {/* Desktop links */}
+        <nav className="hidden md:flex" style={{ gap: 32 }}>
+          {links.map((l) => (
+            <Link key={l} href={`/${l.toLowerCase()}`} className="nav-link">{l}</Link>
+          ))}
+        </nav>
+
+        {/* Mobile hamburger */}
+        <button
+          className={`hamburger md:hidden${open ? " open" : ""}`}
+          onClick={() => setOpen(!open)}
+          aria-label="Toggle navigation"
+          aria-expanded={open}
         >
-          KP
-        </Link>
-        <div className="flex gap-6 text-sm text-gray-600">
-          <Link href="/projects" className="hover:text-gray-900 transition-colors">
-            Projects
-          </Link>
-          <Link href="/writing" className="hover:text-gray-900 transition-colors">
-            Writing
-          </Link>
-          <Link href="/about" className="hover:text-gray-900 transition-colors">
-            About
-          </Link>
-        </div>
-      </nav>
-    </header>
+          <span /><span /><span />
+        </button>
+      </header>
+
+      {/* Mobile drawer */}
+      <div className={`nav-drawer md:hidden${open ? " open" : ""}`}>
+        {links.map((l) => (
+          <Link key={l} href={`/${l.toLowerCase()}`} onClick={() => setOpen(false)}>{l}</Link>
+        ))}
+      </div>
+    </>
   );
 }

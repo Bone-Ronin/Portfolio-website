@@ -5,18 +5,47 @@ export default function ProjectCard({ project }: { project: Project }) {
   return (
     <Link
       href={`/projects/${project.slug}`}
-      className="group block rounded-lg border border-gray-100 p-5 hover:border-gray-300 transition-colors"
+      className="card-accent"
+      style={{
+        display: "block",
+        padding: "32px 28px",
+        background: "#fff",
+        border: "1px solid var(--border)",
+        borderRadius: 16,
+        textDecoration: "none",
+        transition: "box-shadow 0.25s, transform 0.25s",
+      }}
+      onMouseEnter={(e) => {
+        (e.currentTarget as HTMLElement).style.boxShadow = "0 8px 40px rgba(14,165,233,0.10)";
+        (e.currentTarget as HTMLElement).style.transform = "translateY(-2px)";
+      }}
+      onMouseLeave={(e) => {
+        (e.currentTarget as HTMLElement).style.boxShadow = "none";
+        (e.currentTarget as HTMLElement).style.transform = "none";
+      }}
     >
-      <div className="flex items-start justify-between gap-4">
+      <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 16 }}>
         <div>
-          <h3 className="font-medium group-hover:underline">{project.title}</h3>
-          <p className="mt-1 text-sm text-gray-600">{project.description}</p>
+          <h3 className="font-display" style={{ fontSize: 20, color: "var(--ink)", marginBottom: 8 }}>
+            {project.title}
+          </h3>
+          <p style={{ fontSize: 14, fontWeight: 300, lineHeight: 1.7, color: "var(--ink-mid)" }}>
+            {project.description}
+          </p>
           {project.tags.length > 0 && (
-            <div className="mt-3 flex flex-wrap gap-2">
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 14 }}>
               {project.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-full bg-gray-100 px-2.5 py-0.5 text-xs text-gray-600"
+                  style={{
+                    padding: "3px 10px",
+                    borderRadius: 100,
+                    fontSize: 11,
+                    fontWeight: 500,
+                    background: "var(--sky-pale)",
+                    color: "var(--ink-mid)",
+                    border: "1px solid var(--border)",
+                  }}
                 >
                   {tag}
                 </span>
@@ -24,9 +53,7 @@ export default function ProjectCard({ project }: { project: Project }) {
             </div>
           )}
         </div>
-        <span className="text-gray-400 group-hover:text-gray-600 transition-colors shrink-0">
-          →
-        </span>
+        <span style={{ color: "var(--sky)", flexShrink: 0, fontSize: 18 }}>→</span>
       </div>
     </Link>
   );
